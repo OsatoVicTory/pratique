@@ -1,0 +1,54 @@
+{
+  "description": "Signed intents: add, large (big send) and raise",
+  "add": [
+    {
+      "chainId": "9800",
+      "vault": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "dest": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "nonce": "1",
+      "expiry": "1764633600",
+      "text": "pratique-v1|add|9800|0x5fbdb2315678afecb367f032d93f642f64180aa3|0x70997970c51812dc3a010c7d01b50e0d17dc79c8|1|1764633600"
+    },
+    {
+      "chainId": "31337",
+      "vault": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "dest": "0xFFfFfFffFFfffFFfFFfFFFFFffFFFffffFfFFFfF",
+      "nonce": "340282366920938463463374607431768211455",
+      "expiry": "0",
+      "text": "pratique-v1|add|31337|0xe7f1725e7734ce288f8367e1bb143e90bb3f0512|0xffffffffffffffffffffffffffffffffffffffff|340282366920938463463374607431768211455|0"
+    }
+  ],
+  "large": [
+    {
+      "chainId": "9800",
+      "vault": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "dest": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "token": "0x0000000000000000000000000000000000000000",
+      "amount": "1500000000000000000",
+      "nonce": "2",
+      "expiry": "1764633600",
+      "text": "pratique-v1|large|9800|0x5fbdb2315678afecb367f032d93f642f64180aa3|0x70997970c51812dc3a010c7d01b50e0d17dc79c8|0x0000000000000000000000000000000000000000|1500000000000000000|2|1764633600"
+    },
+    {
+      "chainId": "9800",
+      "vault": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "dest": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "token": "0x97143B771D34ddb9130b807b135Ae675A5a963CA",
+      "amount": "25000000",
+      "nonce": "3",
+      "expiry": "1764633600",
+      "text": "pratique-v1|large|9800|0x5fbdb2315678afecb367f032d93f642f64180aa3|0x70997970c51812dc3a010c7d01b50e0d17dc79c8|0x97143b771d34ddb9130b807b135ae675a5a963ca|25000000|3|1764633600"
+    }
+  ],
+  "raise": [
+    {
+      "chainId": "9800",
+      "vault": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "token": "0x0000000000000000000000000000000000000000",
+      "limit": "2000000000000000000",
+      "nonce": "4",
+      "expiry": "1764633600",
+      "text": "pratique-v1|raise|9800|0x5fbdb2315678afecb367f032d93f642f64180aa3|0x0000000000000000000000000000000000000000|2000000000000000000|4|1764633600"
+    }
+  ]
+}
