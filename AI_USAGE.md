@@ -1,0 +1,11 @@
+# AI usage
+
+Pratique has no AI inside the product: every rule is plain code, and every signature check runs in the contract. The contracts also go through the QCAI audit (docs/AUDIT.md).
+
+AI coding assistants helped build it:
+
+- drafting the contracts, the tests and the web app from a written specification;
+- reading the QoreChain kits' published packages and documentation to find the exact message types, endpoints and precompile interfaces;
+- writing the test doubles and the break checks (each security check was removed in turn to confirm a test fails without it).
+
+Every fact the code relies on was checked by running it (tests, testnet transactions, REST calls) or by reading the pinned package or document. The testnet deployment, the demo vault run and the attack results in the README come from real runs.
