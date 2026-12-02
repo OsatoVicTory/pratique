@@ -1,7 +1,11 @@
 import "@rainbow-me/rainbowkit/styles.css";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/600.css";
 import "./ui/theme.css";
 
-import { RainbowKitProvider } from "@rainbow-me/rainbowkit";
+import { RainbowKitProvider, lightTheme } from "@rainbow-me/rainbowkit";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React from "react";
 import { createRoot } from "react-dom/client";
@@ -21,7 +25,7 @@ createRoot(container).render(
   <React.StrictMode>
     <WagmiProvider config={config}>
       <QueryClientProvider client={queryClient}>
-        <RainbowKitProvider>
+        <RainbowKitProvider theme={lightTheme({ accentColor: "#111312", accentColorForeground: "#ffffff", borderRadius: "large", fontStack: "system", overlayBlur: "small" })}>
           <App />
         </RainbowKitProvider>
       </QueryClientProvider>

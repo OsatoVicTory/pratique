@@ -19,3 +19,11 @@ export function isLookalike(candidate: string, known: string): boolean {
 export function lookalikesOf(candidate: string, known: readonly string[]): string[] {
   return known.filter((k) => isLookalike(candidate, k));
 }
+
+/** Per-character comparison of two addresses (after `0x`, any letter case), for the side-by-side strip. */
+export function compareChars(candidate: string, known: string): { same: boolean[]; differing: number } {
+  const c = hex(candidate);
+  const k = hex(known);
+  const same = Array.from(c, (ch, i) => ch === k[i]);
+  return { same, differing: same.filter((s) => !s).length };
+}

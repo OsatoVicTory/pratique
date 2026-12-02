@@ -4,6 +4,8 @@
 
 Built for the QoreChain “Build Before Q-Day” fest, **Post-Quantum dApp** category. Testnet only (`qorechain-diana`, EVM chain 9800).
 
+**Live demo:** [pratique-rho.vercel.app](https://pratique-rho.vercel.app) · **Network:** QoreChain testnet (`qorechain-diana`, EVM chain id 9800) · **Licence:** MIT
+
 ## 1. What's at stake
 
 Address poisoning sends money to a look-alike address in a single transaction: researchers counted about 270 million attempts against 17 million victims and at least $83.8M of confirmed losses between July 2022 and June 2024, with look-alikes matching the first 3 and last 4 characters wallets show. And a classical key that leaks today, or is broken by a quantum computer later, can drain a normal wallet at once.
@@ -82,7 +84,7 @@ QoreChain kits: `@qorechain/sdk` and `@qorechain/evm` (accounts, windows, hybrid
 ## 6. Checks we ran
 
 - **Contracts (34 tests + the template's 2):** `OwnerKeyCheck` rules (length, size, prefix, no key, no proof of possession, wrong algorithm, rotation, forged signature, reverting and inactive precompiles), intent texts against shared vectors, the factory (pinning, one vault per owner, delay bounds), and the vault (delays, cancel, limits per token and per UTC day, big sends for the exact amount, raises, replay, expiry, labels, re-pinning). The precompiles are replaced on Hardhat by stubs at `0x…0a01`/`0x…0a02`; the verify stub answers true only for inputs a real ML-DSA-87 verification accepted first.
-- **Web (22 tests):** intent texts, the QoreX bridge with a fake provider, the look-alike rule and history, refusal messages.
+- **Web (34 tests):** intent texts, the QoreX bridge with a fake provider, the look-alike rule, history and per-character comparison, refusal messages, paged log reads and destination status from chain time, time and duration wording, the daily-limit meter, activity wording.
 
 ## 7. What it doesn't do yet
 
@@ -93,6 +95,14 @@ QoreChain kits: `@qorechain/sdk` and `@qorechain/evm` (accounts, windows, hybrid
 ## 8. Sources and credits
 
 QoreChain (`create-qorechain-dapp`, `@qorechain/sdk`, `@qorechain/evm`, `@qorechain/qorex-rainbowkit`, `@qorechain/pqc`), Hardhat, viem, wagmi, RainbowKit, React, React Router, Vite, Vitest. The look-alike rule follows Tsuchiya et al., USENIX Security 2025.
+
+### Look
+
+The interface is styled with Tailwind CSS (MIT, through its official Vite plugin) and uses these self-hosted fonts, bundled from Fontsource packages: Plus Jakarta Sans for headings (SIL Open Font License 1.1), Inter for text (SIL Open Font License 1.1) and JetBrains Mono for addresses (SIL Open Font License 1.1). Icons come from Lucide (ISC licence). No font or icon is loaded from a third-party server, so the page makes no requests to font hosts and needs no consent banner.
+
+The look is adapted from “Vonics — One dose, many genes”, a reference design.
+
+Every text and interface colour pair meets WCAG 2.2 AA. The page respects `prefers-reduced-motion`, works from 390 px wide, and is reachable by keyboard.
 
 ## 9. Licence
 

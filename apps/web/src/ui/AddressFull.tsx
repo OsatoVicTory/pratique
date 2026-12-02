@@ -1,8 +1,8 @@
-/** A full address in groups of four characters, so people can compare it. */
-export function AddressFull({ address }: { address: string }) {
+/** A full address in groups of four characters, so people can compare it. Never shortened. */
+export function AddressFull({ address, className = "" }: { address: string; className?: string }) {
   const groups = address.match(/.{1,4}/g) ?? [address];
   return (
-    <code className="address" title={address}>
+    <code className={`addr ${className}`} title={address} aria-label={address}>
       {groups.join(" ")}
     </code>
   );

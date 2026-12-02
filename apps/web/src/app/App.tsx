@@ -6,6 +6,7 @@ import { LimitsPage } from "../features/limits/LimitsPage";
 import { SendPage } from "../features/send/SendPage";
 import { VaultPage } from "../features/vault/VaultPage";
 import { Layout } from "./Layout";
+import { NotFound } from "./NotFound";
 
 export function App() {
   return (
@@ -17,7 +18,8 @@ export function App() {
           <Route path="send" element={<SendPage />} />
           <Route path="limits" element={<LimitsPage />} />
           <Route path="activity" element={<ActivityPage />} />
-          <Route path="*" element={<p>This page doesn't exist.</p>} />
+          <Route path="destinations/new" element={<DestinationsPage adding />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
     </BrowserRouter>
